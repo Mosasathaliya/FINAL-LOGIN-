@@ -31,8 +31,7 @@ const Fab = ({
   return (
     <div className={cn(
       "flex items-center gap-4",
-      // For RTL, the icon should be on the right of the label.
-      // So the order should be label -> icon which is flex-row-reverse
+      // For RTL, the icon is on the left, label on the right.
       isRtl ? "flex-row" : "flex-row-reverse",
       className
     )}>
