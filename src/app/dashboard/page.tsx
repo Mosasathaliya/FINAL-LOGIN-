@@ -30,7 +30,8 @@ const Fab = ({
 
   return (
     <div className={cn(
-      "flex items-center gap-4 flex-row-reverse",
+      "flex items-center gap-4",
+      isRtl ? "flex-row" : "flex-row-reverse",
       className
     )}>
       <div className="bg-background/80 backdrop-blur-sm text-foreground rounded-md px-3 py-1 text-sm shadow-lg">
@@ -79,10 +80,14 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+      <div className={cn(
+        "fixed bottom-6 z-50 flex flex-col gap-4",
+        isRtl ? "left-6 items-start" : "right-6 items-end"
+      )}>
         <div
           className={cn(
-            "flex flex-col gap-4 transition-all duration-300 ease-in-out items-end",
+            "flex flex-col gap-4 transition-all duration-300 ease-in-out",
+             isRtl ? "items-start" : "items-end",
             isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
           )}
         >
@@ -94,7 +99,7 @@ export default function Dashboard() {
               label={item.label}
               isRtl={isRtl}
               className={cn(
-                "transition-all duration-300 ease-in-out flex-row-reverse",
+                "transition-all duration-300 ease-in-out",
                 isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
               style={{ transitionDelay: `${index * 50}ms` }}
