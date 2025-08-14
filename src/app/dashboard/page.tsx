@@ -8,6 +8,7 @@ import { useTranslation } from "@/hooks/use-translation";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import LanguageSwitcher from "@/components/language-switcher";
 
 const Fab = ({
   icon,
@@ -30,7 +31,7 @@ const Fab = ({
   return (
     <div className={cn(
       "flex items-center gap-4",
-      isRtl ? "flex-row-reverse" : "flex-row",
+      "flex-row", // Always LTR for the pop-out direction
       className
     )}>
       <div className="bg-background/80 backdrop-blur-sm text-foreground rounded-md px-3 py-1 text-sm shadow-lg">
@@ -67,11 +68,15 @@ export default function Dashboard() {
   return (
     <>
       <div className="flex min-h-screen w-full flex-col items-center bg-background p-4 md:p-8">
-        {/* The header has been removed as per the user's request */}
+        <header className="w-full max-w-7xl mx-auto flex justify-between items-center pb-8">
+            <h1 className="text-3xl font-bold text-foreground">{t('dashboard.title')}</h1>
+            <LanguageSwitcher />
+        </header>
       </div>
 
       <div className={cn(
-        "fixed bottom-6 z-50 flex flex-col items-center gap-4 left-1/2 -translate-x-1/2"
+        "fixed bottom-6 z-50 flex flex-col items-center gap-4",
+        "left-1/2 -translate-x-1/2" // Centered for both languages
       )}>
         <div
         className={cn(
