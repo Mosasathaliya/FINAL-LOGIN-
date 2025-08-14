@@ -1,8 +1,9 @@
+
 export const translations = {
   en: {
-    'splash.title': 'NEURAL AI',
-    'splash.subtitle': 'Artificial Intelligence • Machine Learning • Neural Networks',
-    'splash.button': 'Click to Enter',
+    'welcome.title': 'Neural Intelligence Speed',
+    'welcome.subtitle': 'Artificial Intelligence • Machine Learning • Neural Networks',
+    'welcome.button': 'Explore',
     'auth.title': 'SPEED OF MASTERY',
     'auth.subtitle': 'AI PARTNER',
     'auth.login.tab': 'Login',
@@ -54,9 +55,9 @@ export const translations = {
     'form.error_password_required': 'Password is required.',
   },
   ar: {
-    'splash.title': 'الذكاء العصبي',
-    'splash.subtitle': 'الذكاء الاصطناعي • تعلم الآلة • الشبكات العصبية',
-    'splash.button': 'انقر للدخول',
+    'welcome.title': 'سرعة الذكاء العصبي',
+    'welcome.subtitle': 'الذكاء الاصطناعي • التعلم الآلي • الشبكات العصبية',
+    'welcome.button': 'استكشف',
     'auth.title': 'سرعة الإتقان',
     'auth.subtitle': 'شريك الذكاء الاصطناعي',
     'auth.login.tab': 'تسجيل الدخول',
