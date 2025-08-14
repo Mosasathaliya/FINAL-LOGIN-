@@ -1,17 +1,11 @@
 import AuthTabs from '@/components/auth/auth-tabs';
-import Image from 'next/image';
+import { Logo } from '@/components/auth/logo';
 
 export default function Home() {
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
       <div className="text-center mb-8 flex flex-col items-center">
-        <Image
-          src="/logo.png"
-          alt="Speed of Mastery Logo"
-          width={150}
-          height={150}
-          className="mb-4"
-        />
+        <Logo className="mb-4 h-36 w-36" />
         <h1 className="text-5xl font-bold text-foreground font-headline">
           SPEED OF MASTERY
         </h1>
@@ -23,5 +17,3 @@ export default function Home() {
     </main>
   );
 }
-
-    
