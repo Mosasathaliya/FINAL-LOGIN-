@@ -18,55 +18,47 @@ export const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => 
         </linearGradient>
       </defs>
 
-      {/* Brain Shape Polygons */}
+      {/* Brain Shape Polygons - Side View */}
       <g className="polygons" opacity="0.9">
-        {/* Left Hemisphere (Teal/Blue) */}
+        {/* Main Cerebrum (Teal/Blue) */}
         <polygon points="100,20 80,25 70,40" fill="url(#grad-teal-blue)" />
-        <polygon points="80,25 60,22 70,40" fill="url(#grad-teal-blue)" />
-        <polygon points="60,22 45,30 70,40" fill="url(#grad-teal-blue)" />
-        <polygon points="45,30 38,45 70,40" fill="url(#grad-teal-blue)" />
-        <polygon points="70,40 65,60 38,45" fill="url(#grad-teal-blue)" />
-        <polygon points="65,60 50,75 38,45" fill="url(#grad-teal-blue)" />
-        <polygon points="65,60 80,70 50,75" fill="url(#grad-teal-blue)" />
-        <polygon points="80,70 100,55 65,60" fill="url(#grad-teal-blue)" />
-        <polygon points="100,20 100,55 80,25" fill="url(#grad-teal-blue)" />
-        <polygon points="80,70 100,80 100,55" fill="url(#grad-teal-blue)" />
-        <polygon points="50,75 75,95 80,70" fill="url(#grad-teal-blue)" />
-        <polygon points="75,95 90,110 80,70" fill="url(#grad-teal-blue)" />
-        <polygon points="100,80 90,110 80,70" fill="url(#grad-teal-blue)" />
-        
-        {/* Right Hemisphere (Yellow/Orange) */}
-        <polygon points="100,20 120,25 130,40" fill="url(#grad-yellow-orange)" />
-        <polygon points="120,25 140,22 130,40" fill="url(#grad-yellow-orange)" />
-        <polygon points="140,22 155,30 130,40" fill="url(#grad-yellow-orange)" />
-        <polygon points="155,30 162,45 130,40" fill="url(#grad-yellow-orange)" />
-        <polygon points="130,40 135,60 162,45" fill="url(#grad-yellow-orange)" />
-        <polygon points="135,60 150,75 162,45" fill="url(#grad-yellow-orange)" />
-        <polygon points="135,60 120,70 150,75" fill="url(#grad-yellow-orange)" />
-        <polygon points="120,70 100,55 135,60" fill="url(#grad-yellow-orange)" />
-        <polygon points="100,20 100,55 120,25" fill="url(#grad-yellow-orange)" />
-        <polygon points="120,70 100,80 100,55" fill="url(#grad-yellow-orange)" />
-        <polygon points="150,75 125,95 120,70" fill="url(#grad-yellow-orange)" />
-        <polygon points="125,95 110,110 120,70" fill="url(#grad-yellow-orange)" />
-        <polygon points="100,80 110,110 120,70" fill="url(#grad-yellow-orange)" />
+        <polygon points="100,20 125,22 135,45" fill="url(#grad-teal-blue)" />
+        <polygon points="135,45 155,55 160,80" fill="url(#grad-teal-blue)" />
+        <polygon points="160,80 150,110 130,130" fill="url(#grad-teal-blue)" />
+        <polygon points="130,130 100,145 80,135" fill="url(#grad-teal-blue)" />
+        <polygon points="80,135 60,120 70,90" fill="url(#grad-teal-blue)" />
+        <polygon points="70,90 70,40 100,20" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 135,45 125,22" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 135,45 155,55" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 155,55 160,80" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 160,80 150,110" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 150,110 130,130" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 130,130 100,145" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 100,145 80,135" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 80,135 60,120" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 60,120 70,90" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 70,90 70,40" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 70,40 80,25" fill="url(#grad-teal-blue)" />
+        <polygon points="100,55 80,25 100,20" fill="url(#grad-teal-blue)" />
 
-        {/* Cerebellum/Stem (Mix) */}
-        <polygon points="75,95 100,120 90,110" fill="url(#grad-teal-blue)" />
-        <polygon points="125,95 100,120 110,110" fill="url(#grad-yellow-orange)" />
-        <polygon points="90,110 100,140 100,120" fill="url(#grad-teal-blue)" />
-        <polygon points="110,110 100,140 100,120" fill="url(#grad-yellow-orange)" />
-        <polygon points="95,145 105,145 100,140" fill="url(#grad-teal-blue)" />
+        {/* Temporal Lobe & Brainstem (Yellow/Orange) */}
+        <polygon points="70,90 60,120 50,115" fill="url(#grad-yellow-orange)" />
+        <polygon points="60,120 80,135 75,145" fill="url(#grad-yellow-orange)" />
+        <polygon points="75,145 80,160 90,170" fill="url(#grad-yellow-orange)" />
+        <polygon points="90,170 100,165 100,145" fill="url(#grad-yellow-orange)" />
+        <polygon points="80,135 100,145 75,145" fill="url(#grad-yellow-orange)" />
+        <polygon points="70,90 85,105 80,135" fill="url(#grad-yellow-orange)" />
+        <polygon points="70,90 85,105 60,120" fill="url(#grad-yellow-orange)" />
       </g>
-
+      
       {/* Network Overlay */}
       <g className="network" stroke="hsl(var(--foreground))" strokeWidth="0.5" fill="hsl(var(--foreground))">
         {/* Lines */}
-        <path d="M100,20 L80,25 L60,22 L45,30 L38,45 L50,75 L65,60 L70,40 L80,25 M100,20 L120,25 L140,22 L155,30 L162,45 L150,75 L135,60 L130,40 L120,25 M70,40 L100,55 L130,40 M65,60 L80,70 L100,80 L120,70 L135,60 M50,75 L75,95 L90,110 L100,120 L110,110 L125,95 L150,75 M90,110 L100,140 L105,145 M110,110 L100,140" fill="none" />
+        <path d="M100,20 L125,22 L155,55 L160,80 L150,110 L130,130 L100,145 L80,135 L60,120 L50,115 L70,90 L70,40 L80,25 L100,20 M100,55 L135,45 M100,55 L160,80 M100,55 L130,130 M100,55 L80,135 M100,55 L70,90 M70,90 L85,105 L80,135 L75,145 L90,170 L100,165 L100,145" fill="none" />
         
         {/* Dots */}
-        <circle cx="100" cy="20" r="1.5" /><circle cx="80" cy="25" r="1.5" /><circle cx="60" cy="22" r="1.5" /><circle cx="45" cy="30" r="1.5" /><circle cx="38" cy="45" r="1.5" /><circle cx="70" cy="40" r="1.5" /><circle cx="65" cy="60" r="1.5" /><circle cx="50" cy="75" r="1.5" /><circle cx="80" cy="70" r="1.5" /><circle cx="100" cy="55" r="1.5" /><circle cx="100" cy="80" r="1.5" /><circle cx="75" cy="95" r="1.5" /><circle cx="90" cy="110" r="1.5" />
-        <circle cx="120" cy="25" r="1.5" /><circle cx="140" cy="22" r="1.5" /><circle cx="155" cy="30" r="1.5" /><circle cx="162" cy="45" r="1.5" /><circle cx="130" cy="40" r="1.5" /><circle cx="135" cy="60" r="1.5" /><circle cx="150" cy="75" r="1.5" /><circle cx="120" cy="70" r="1.5" /><circle cx="125" cy="95" r="1.5" /><circle cx="110" cy="110" r="1.5" />
-        <circle cx="100" cy="120" r="1.5" /><circle cx="100" cy="140" r="1.5" /><circle cx="95" cy="145" r="1.5" /><circle cx="105" cy="145" r="1.5" />
+        <circle cx="100" cy="20" r="1.5" /><circle cx="80" cy="25" r="1.5" /><circle cx="70" cy="40" r="1.5" /><circle cx="125" cy="22" r="1.5" /><circle cx="135" cy="45" r="1.5" /><circle cx="155" cy="55" r="1.5" /><circle cx="160" cy="80" r="1.5" /><circle cx="150" cy="110" r="1.5" /><circle cx="130" cy="130" r="1.5" /><circle cx="100" cy="145" r="1.5" /><circle cx="80" cy="135" r="1.5" /><circle cx="60" cy="120" r="1.5" /><circle cx="70" cy="90" r="1.5" /><circle cx="100" cy="55" r="1.5" />
+        <circle cx="50" cy="115" r="1.5" /><circle cx="75" cy="145" r="1.5" /><circle cx="80" cy="160" r="1.5" /><circle cx="90" cy="170" r="1.5" /><circle cx="100" cy="165" r="1.5" /><circle cx="85" cy="105" r="1.5" />
       </g>
     </svg>
   );
