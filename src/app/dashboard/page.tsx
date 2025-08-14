@@ -16,19 +16,22 @@ const Fab = ({
   href,
   onClick,
   className,
+  isRtl,
 }: {
   icon: React.ReactNode;
   label: string;
   href?: string;
   onClick?: () => void;
   className?: string;
+  isRtl: boolean;
 }) => {
   const Component = href ? Link : 'button';
   const props = href ? { href } : { onClick };
 
   return (
     <div className={cn(
-      "flex items-center gap-4 flex-row-reverse",
+      "flex items-center gap-4",
+      isRtl ? "flex-row" : "flex-row-reverse",
       className
     )}>
       <div className="bg-background/80 backdrop-blur-sm text-foreground rounded-md px-3 py-1 text-sm shadow-lg">
@@ -80,7 +83,8 @@ export default function Dashboard() {
       <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
         <div
           className={cn(
-            "flex flex-col items-end gap-4 transition-all duration-300 ease-in-out",
+            "flex flex-col gap-4 transition-all duration-300 ease-in-out",
+            isRtl ? "items-start" : "items-end",
             isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
           )}
         >
@@ -90,6 +94,7 @@ export default function Dashboard() {
               href={item.href}
               icon={item.icon}
               label={item.label}
+              isRtl={isRtl}
               className={cn(
                 "transition-all duration-300 ease-in-out",
                 isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
