@@ -16,14 +16,12 @@ const Fab = ({
   href,
   onClick,
   className,
-  isRtl,
 }: {
   icon: React.ReactNode;
   label: string;
   href?: string;
   onClick?: () => void;
   className?: string;
-  isRtl?: boolean;
 }) => {
   const Component = href ? Link : 'button';
   const props = href ? { href } : { onClick };
@@ -85,7 +83,8 @@ export default function Dashboard() {
       )}>
         <div
           className={cn(
-            "flex flex-col gap-4 transition-all duration-300 ease-in-out items-end",
+            "flex flex-col gap-4 transition-all duration-300 ease-in-out",
+             isRtl ? "items-start" : "items-end",
             isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
           )}
         >
@@ -95,7 +94,6 @@ export default function Dashboard() {
               href={item.href}
               icon={item.icon}
               label={item.label}
-              isRtl={isRtl}
               className={cn(
                 "transition-all duration-300 ease-in-out",
                 isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
