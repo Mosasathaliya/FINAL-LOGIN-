@@ -18,4 +18,6 @@ export default async function AuthPage() {
         </div>
       </div>
       <AuthTabs />
-    </main
+    </main>
+  );
+}
