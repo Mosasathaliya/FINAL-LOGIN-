@@ -3,7 +3,6 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { User, Menu, LayoutDashboard, UserCircle, Settings, X } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import LanguageToggle from "@/components/language-toggle";
@@ -77,49 +76,6 @@ export default function Dashboard() {
                 <Button variant="outline" type="submit">{t('dashboard.logout')}</Button>
               </form>
             </div>
-          </div>
-          <div className="mb-8">
-            <h2 className="text-xl md:text-2xl font-semibold">{t('dashboard.welcome')}</h2>
-            <p className="text-muted-foreground mt-1">{t('dashboard.description')}</p>
-          </div>
-          
-          <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-3">
-              <Card>
-                  <CardHeader>
-                      <CardTitle>{t('dashboard.feature1_title')}</CardTitle>
-                      <CardDescription>{t('dashboard.feature1_desc')}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                      <Button className={cn("w-full", isRtl && "flex-row-reverse")}>
-                          <User className="h-4 w-4" />
-                          {t('dashboard.get_started')}
-                      </Button>
-                  </CardContent>
-              </Card>
-               <Card>
-                  <CardHeader>
-                      <CardTitle>{t('dashboard.feature2_title')}</CardTitle>
-                      <CardDescription>{t('dashboard.feature2_desc')}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                       <Button className={cn("w-full", isRtl && "flex-row-reverse")}>
-                          <User className="h-4 w-4" />
-                          {t('dashboard.learn_more')}
-                      </Button>
-                  </CardContent>
-              </Card>
-               <Card>
-                  <CardHeader>
-                      <CardTitle>{t('dashboard.feature3_title')}</CardTitle>
-                      <CardDescription>{t('dashboard.feature3_desc')}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                       <Button className={cn("w-full", isRtl && "flex-row-reverse")}>
-                          <User className="h-4 w-4" />
-                          {t('dashboard.explore')}
-                      </Button>
-                  </CardContent>
-              </Card>
           </div>
         </div>
       </div>
