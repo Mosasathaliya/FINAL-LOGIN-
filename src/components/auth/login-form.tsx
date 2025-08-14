@@ -43,11 +43,19 @@ export default function LoginForm() {
     // Frontend only: simulate a login
     await new Promise(resolve => setTimeout(resolve, 1000));
 
-    toast({
-      title: t('auth.login.toast_success_title'),
-      description: t('auth.login.toast_success_desc'),
-    });
-    router.push("/dashboard");
+    if (data.email === 'test@test.com' && data.password === 'password') {
+      toast({
+        title: t('auth.login.toast_success_title'),
+        description: t('auth.login.toast_success_desc'),
+      });
+      router.push("/dashboard");
+    } else {
+      toast({
+        variant: 'destructive',
+        title: t('auth.login.toast_error_title'),
+        description: t('auth.login.toast_error_desc'),
+      });
+    }
     
     setIsLoading(false);
   }
