@@ -1,8 +1,12 @@
+"use client";
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function SplashPage() {
+  const { t } = useTranslation();
   return (
     <Link href="/auth" className="block w-full h-full" passHref>
       <main className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 flex items-center justify-center overflow-hidden cursor-pointer">
@@ -82,18 +86,18 @@ export default function SplashPage() {
           </div>
 
           <h1 className="text-6xl font-bold mb-4 ai-text bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent">
-            NEURAL AI
+            {t('splash.title')}
           </h1>
 
           <p className="text-xl text-gray-300 mb-8 opacity-80">
-            Artificial Intelligence • Machine Learning • Neural Networks
+            {t('splash.subtitle')}
           </p>
 
           <Button
             variant="outline"
             className="bg-transparent border-primary/50 text-primary-foreground/80 hover:bg-primary/10 hover:text-primary-foreground animate-pulse"
           >
-            Click to Enter
+            {t('splash.button')}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
 

@@ -13,18 +13,24 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { loginSchema, type LoginInput } from "@/lib/schemas";
+import { loginSchema } from "@/lib/schemas";
 import { Lock, Mail, LogIn as LoginIcon } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "@/hooks/use-translation";
+import { z } from "zod";
 
 export default function LoginForm() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
+  const currentLoginSchema = loginSchema(t);
+  type LoginInput = z.infer<typeof currentLoginSchema>;
+
   const form = useForm<LoginInput>({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(currentLoginSchema),
     defaultValues: {
       email: "",
       password: "",
@@ -38,8 +44,8 @@ export default function LoginForm() {
     await new Promise(resolve => setTimeout(resolve, 1000));
 
     toast({
-      title: "Login Successful",
-      description: "Welcome back!",
+      title: t('auth.login.toast_success_title'),
+      description: t('auth.login.toast_success_desc'),
     });
     router.push("/dashboard");
     
@@ -54,11 +60,11 @@ export default function LoginForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t('form.email_label')}</FormLabel>
               <FormControl>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your email" {...field} className="pl-10" />
+                  <Input placeholder={t('form.email_placeholder')} {...field} className="pl-10" />
                 </div>
               </FormControl>
               <FormMessage />
@@ -70,13 +76,13 @@ export default function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>{t('form.password_label')}</FormLabel>
               <FormControl>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     type="password"
-                    placeholder="Enter your password"
+                    placeholder={t('form.password_placeholder')}
                     {...field}
                     className="pl-10"
                   />
@@ -92,7 +98,7 @@ export default function LoginForm() {
           ) : (
              <>
               <LoginIcon className="mr-2 h-4 w-4" />
-              Login
+              {t('auth.login.button')}
             </>
           )}
         </Button>

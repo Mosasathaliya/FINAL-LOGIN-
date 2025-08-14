@@ -24,7 +24,10 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
-import { registerSchema, type RegisterInput } from "@/lib/schemas";
+import { registerSchema } from "@/lib/schemas";
+import { useTranslation } from "@/hooks/use-translation";
+import { z } from "zod";
+
 
 interface RegisterFormProps {
   onSuccess: () => void;
@@ -33,9 +36,13 @@ interface RegisterFormProps {
 export default function RegisterForm({ onSuccess }: RegisterFormProps) {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const { t } = useTranslation();
+
+  const currentRegisterSchema = registerSchema(t);
+  type RegisterInput = z.infer<typeof currentRegisterSchema>;
 
   const form = useForm<RegisterInput>({
-    resolver: zodResolver(registerSchema),
+    resolver: zodResolver(currentRegisterSchema),
     defaultValues: {
       fullName: "",
       idNumber: "",
@@ -52,8 +59,8 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
     await new Promise(resolve => setTimeout(resolve, 1000));
     
     toast({
-      title: "Registration Successful",
-      description: "You can now log in with your new account.",
+      title: t('auth.register.toast_success_title'),
+      description: t('auth.register.toast_success_desc'),
     });
     form.reset();
     onSuccess();
@@ -69,11 +76,11 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
           name="fullName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Full Name</FormLabel>
+              <FormLabel>{t('form.fullName_label')}</FormLabel>
               <FormControl>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your full name" {...field} className="pl-10"/>
+                  <Input placeholder={t('form.fullName_placeholder')} {...field} className="pl-10"/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -86,11 +93,11 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
           name="idNumber"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>ID Number</FormLabel>
+              <FormLabel>{t('form.idNumber_label')}</FormLabel>
               <FormControl>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your ID number" {...field} className="pl-10"/>
+                  <Input placeholder={t('form.idNumber_placeholder')} {...field} className="pl-10"/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -103,11 +110,11 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t('form.email_label')}</FormLabel>
               <FormControl>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your email" {...field} className="pl-10"/>
+                  <Input placeholder={t('form.email_placeholder')} {...field} className="pl-10"/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -120,7 +127,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
           name="dob"
           render={({ field }) => (
             <FormItem className="flex flex-col">
-              <FormLabel>Date of Birth</FormLabel>
+              <FormLabel>{t('form.dob_label')}</FormLabel>
               <Popover>
                 <PopoverTrigger asChild>
                   <FormControl>
@@ -134,7 +141,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
                       {field.value ? (
                         format(field.value, "PPP")
                       ) : (
-                        <span>Pick a date</span>
+                        <span>{t('form.dob_placeholder')}</span>
                       )}
                       <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                     </Button>
@@ -162,11 +169,11 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
           name="mobile"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Mobile Number</FormLabel>
+              <FormLabel>{t('form.mobile_label')}</FormLabel>
               <FormControl>
                 <div className="relative">
                   <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your mobile number" {...field} className="pl-10"/>
+                  <Input placeholder={t('form.mobile_placeholder')} {...field} className="pl-10"/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -179,13 +186,13 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>{t('form.password_label')}</FormLabel>
               <FormControl>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     type="password"
-                    placeholder="Enter your password"
+                    placeholder={t('form.password_placeholder')}
                     {...field}
                     className="pl-10"
                   />
@@ -202,7 +209,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
           ) : (
             <>
               <UserPlus className="mr-2 h-4 w-4" />
-              Register
+              {t('auth.register.button')}
             </>
           )}
         </Button>

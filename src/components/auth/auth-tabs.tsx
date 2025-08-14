@@ -12,9 +12,12 @@ import {
 import LoginForm from "./login-form";
 import RegisterForm from "./register-form";
 import { UserPlus, LogIn } from "lucide-react";
+import { useTranslation } from "@/hooks/use-translation";
+
 
 export default function AuthTabs() {
   const [activeTab, setActiveTab] = useState("login");
+  const { t } = useTranslation();
   
   const handleSuccessRegistration = () => {
     setActiveTab("login");
@@ -23,8 +26,8 @@ export default function AuthTabs() {
   return (
     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full max-w-md">
       <TabsList className="grid w-full grid-cols-2">
-        <TabsTrigger value="login">Login</TabsTrigger>
-        <TabsTrigger value="register">Register</TabsTrigger>
+        <TabsTrigger value="login">{t('auth.login.tab')}</TabsTrigger>
+        <TabsTrigger value="register">{t('auth.register.tab')}</TabsTrigger>
       </TabsList>
       <TabsContent value="login">
         <Card className="border-2 border-transparent transition-all shadow-lg hover:shadow-primary/20">
@@ -32,9 +35,9 @@ export default function AuthTabs() {
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
               <LogIn className="h-8 w-8 text-primary" />
             </div>
-            <CardTitle className="font-headline text-2xl">Welcome Back!</CardTitle>
+            <CardTitle className="font-headline text-2xl">{t('auth.login.title')}</CardTitle>
             <CardDescription>
-              Enter your ID and password to access your account.
+              {t('auth.login.description')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -48,9 +51,9 @@ export default function AuthTabs() {
              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
               <UserPlus className="h-8 w-8 text-primary" />
             </div>
-            <CardTitle className="font-headline text-2xl">Create an Account</CardTitle>
+            <CardTitle className="font-headline text-2xl">{t('auth.register.title')}</CardTitle>
             <CardDescription>
-              Fill in the details below to join the verse.
+              {t('auth.register.description')}
             </CardDescription>
           </CardHeader>
           <CardContent>
