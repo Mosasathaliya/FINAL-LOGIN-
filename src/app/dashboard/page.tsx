@@ -80,7 +80,10 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+      <div className={cn(
+        "fixed bottom-6 z-50 flex flex-col gap-4",
+        isRtl ? "left-6 items-start" : "right-6 items-end"
+      )}>
         <div
           className={cn(
             "flex flex-col gap-4 transition-all duration-300 ease-in-out",
@@ -106,7 +109,10 @@ export default function Dashboard() {
 
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-transform duration-300 ease-in-out hover:scale-110"
+          className={cn(
+            "flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-transform duration-300 ease-in-out hover:scale-110",
+            isRtl ? "self-start" : "self-end"
+          )}
           aria-expanded={isMenuOpen}
           aria-label="Toggle navigation menu"
         >
