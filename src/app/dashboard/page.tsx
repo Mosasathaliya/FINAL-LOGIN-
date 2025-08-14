@@ -32,7 +32,7 @@ const Fab = ({
   return (
     <div className={cn(
       "flex items-center gap-4",
-      isRtl ? "justify-start flex-row-reverse" : "justify-end",
+      isRtl ? "flex-row-reverse" : "",
       className
     )}>
       <div className="bg-background/80 backdrop-blur-sm text-foreground rounded-md px-3 py-1 text-sm shadow-lg">
