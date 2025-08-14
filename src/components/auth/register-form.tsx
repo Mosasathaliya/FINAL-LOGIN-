@@ -170,4 +170,43 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
                 </div>
               </FormControl>
               <FormMessage />
-            </F...
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="password"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Password</FormLabel>
+              <FormControl>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    type="password"
+                    placeholder="Enter your password"
+                    {...field}
+                    className="pl-10"
+                  />
+                </div>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <Button type="submit" className="w-full" disabled={isLoading}>
+          {isLoading ? (
+            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary-foreground"></div>
+          ) : (
+            <>
+              <UserPlus className="mr-2 h-4 w-4" />
+              Register
+            </>
+          )}
+        </Button>
+      </form>
+    </Form>
+  );
+}
