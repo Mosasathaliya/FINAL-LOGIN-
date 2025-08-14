@@ -34,9 +34,7 @@ interface RegisterFormProps {
 export default function RegisterForm({ onSuccess }: RegisterFormProps) {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const supabase = (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
-    ? createClient()
-    : null;
+  const supabase = createClient();
 
   const form = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
@@ -108,7 +106,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
               <FormControl>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your full name" {...field} className="pl-10" />
+                  <Input placeholder="Enter your full name" {...field} className="pl-10" disabled={!supabase}/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -125,7 +123,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
               <FormControl>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your ID number" {...field} className="pl-10" />
+                  <Input placeholder="Enter your ID number" {...field} className="pl-10" disabled={!supabase}/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -142,7 +140,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
               <FormControl>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your email" {...field} className="pl-10" />
+                  <Input placeholder="Enter your email" {...field} className="pl-10" disabled={!supabase}/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -165,6 +163,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
                         "w-full pl-3 text-left font-normal",
                         !field.value && "text-muted-foreground"
                       )}
+                      disabled={!supabase}
                     >
                       {field.value ? (
                         format(field.value, "PPP")
@@ -201,7 +200,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
               <FormControl>
                 <div className="relative">
                   <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your mobile number" {...field} className="pl-10" />
+                  <Input placeholder="Enter your mobile number" {...field} className="pl-10" disabled={!supabase}/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -223,6 +222,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
                     placeholder="Create a password"
                     {...field}
                     className="pl-10"
+                    disabled={!supabase}
                   />
                 </div>
               </FormControl>

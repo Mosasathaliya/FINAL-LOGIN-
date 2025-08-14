@@ -2,14 +2,28 @@ import AuthTabs from '@/components/auth/auth-tabs';
 import { Logo } from '@/components/auth/logo';
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Terminal } from 'lucide-react';
 
 export default async function AuthPage() {
-  const supabase = createClient();
+  let user = null;
+  let isSupabaseConfigured = false;
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  // Check if Supabase variables are set
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    isSupabaseConfigured = true;
+    try {
+      const supabase = createClient();
+      const {
+        data,
+      } = await supabase.auth.getUser();
+      user = data.user;
+    } catch (error) {
+       // If createClient throws, it means config is missing.
+       // We've already handled this by setting isSupabaseConfigured to false.
+    }
+  }
+  
   if (user) {
     redirect('/dashboard');
   }
@@ -29,6 +43,15 @@ export default async function AuthPage() {
           </div>
         </div>
       </div>
+      {!isSupabaseConfigured && (
+         <Alert variant="destructive" className="mb-4 max-w-md">
+            <Terminal className="h-4 w-4" />
+            <AlertTitle>Configuration Error</AlertTitle>
+            <AlertDescription>
+                Your Supabase URL and Key are not configured. Please set them in your environment variables to enable authentication.
+            </AlertDescription>
+        </Alert>
+      )}
       <AuthTabs />
     </main>
   );

@@ -24,10 +24,7 @@ export default function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   
-  // Create client-side Supabase client with a check
-  const supabase = (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
-    ? createClient()
-    : null;
+  const supabase = createClient();
 
   const form = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
@@ -83,7 +80,7 @@ export default function LoginForm() {
               <FormControl>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your email" {...field} className="pl-10" />
+                  <Input placeholder="Enter your email" {...field} className="pl-10" disabled={!supabase} />
                 </div>
               </FormControl>
               <FormMessage />
@@ -104,6 +101,7 @@ export default function LoginForm() {
                     placeholder="Enter your password"
                     {...field}
                     className="pl-10"
+                    disabled={!supabase}
                   />
                 </div>
               </FormControl>
