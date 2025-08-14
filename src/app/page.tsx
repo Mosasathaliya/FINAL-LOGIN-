@@ -9,11 +9,11 @@ export default function SplashPage() {
   const { t } = useTranslation();
   return (
     <Link href="/auth" className="block w-full h-full" passHref>
-      <main className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 flex items-center justify-center overflow-hidden cursor-pointer">
+      <main className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 flex items-center justify-center overflow-hidden cursor-pointer p-4">
         <div className="brain-container text-center relative">
           <div className="relative mb-8">
             <svg
-              className="w-48 h-48 mx-auto"
+              className="w-36 h-36 md:w-48 md:h-48 mx-auto"
               viewBox="0 0 200 200"
               xmlns="http://www.w3.org/2000/svg"
             >
@@ -85,11 +85,11 @@ export default function SplashPage() {
             </div>
           </div>
 
-          <h1 className="text-6xl font-bold mb-4 ai-text bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 ai-text bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent">
             {t('splash.title')}
           </h1>
 
-          <p className="text-xl text-gray-300 mb-8 opacity-80">
+          <p className="text-lg md:text-xl text-gray-300 mb-8 opacity-80">
             {t('splash.subtitle')}
           </p>
 

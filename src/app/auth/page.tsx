@@ -15,12 +15,12 @@ export default function AuthPage() {
       </div>
       <div className="flex flex-col items-center justify-center text-center w-full max-w-4xl mb-8">
         <div className="flex flex-col items-center justify-center gap-4">
-          <Logo className="h-36 w-36 md:h-48 md:w-48" />
+          <Logo className="h-28 w-28 md:h-48 md:w-48" />
           <div className="flex flex-col items-center justify-center text-center">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-foreground tracking-wider uppercase">
+            <h1 className="text-3xl md:text-5xl font-extrabold text-foreground tracking-wider uppercase">
               {t('auth.title')}
             </h1>
-            <p className="text-xl md:text-2xl font-bold text-foreground/80 mt-2 tracking-[0.2em] uppercase">
+            <p className="text-lg md:text-2xl font-bold text-foreground/80 mt-2 tracking-[0.2em] uppercase">
               {t('auth.subtitle')}
             </p>
           </div>

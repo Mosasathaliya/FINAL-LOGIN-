@@ -17,11 +17,11 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
-      <div className="w-full max-w-4xl rounded-lg border bg-card p-8 shadow-lg">
-        <div className="flex items-center justify-between mb-6">
-          <h1 className="text-3xl font-bold text-primary">{t('dashboard.title')}</h1>
-           <div className="flex items-center gap-4">
+    <div className="flex min-h-screen w-full flex-col items-center bg-background p-4 md:p-8">
+      <div className="w-full max-w-6xl rounded-lg border bg-card p-4 md:p-8 shadow-lg">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-6 gap-4">
+          <h1 className="text-2xl md:text-3xl font-bold text-primary">{t('dashboard.title')}</h1>
+           <div className="flex items-center gap-4 self-end md:self-auto">
             <LanguageToggle />
             <form onSubmit={(e) => { e.preventDefault(); handleLogout(); }}>
               <Button variant="outline" type="submit">{t('dashboard.logout')}</Button>
@@ -29,11 +29,11 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="mb-8">
-          <h2 className="text-2xl font-semibold">{t('dashboard.welcome')}</h2>
-          <p className="text-muted-foreground">{t('dashboard.description')}</p>
+          <h2 className="text-xl md:text-2xl font-semibold">{t('dashboard.welcome')}</h2>
+          <p className="text-muted-foreground mt-1">{t('dashboard.description')}</p>
         </div>
         
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-3">
             <Card>
                 <CardHeader>
                     <CardTitle>{t('dashboard.feature1_title')}</CardTitle>
