@@ -5,9 +5,10 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Zap } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { cn } from '@/lib/utils';
 
 export default function WelcomePage() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   return (
     <Link href="/auth" className="block w-full h-full" passHref>
         <main className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 flex items-center justify-center overflow-hidden cursor-pointer p-4">
@@ -19,7 +20,7 @@ export default function WelcomePage() {
                         <div className="absolute w-80 h-80 border border-cyan-400/15 rounded-full energy-ring" style={{animationDelay: '2s'}}></div>
                     </div>
                     
-                    <svg className="w-56 h-56 mx-auto relative z-10" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <svg className="w-48 h-48 md:w-56 md:h-56 mx-auto relative z-10" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <radialGradient id="modernGradient" cx="50%" cy="40%" r="60%">
                                 <stop offset="0%" style={{stopColor:'#1E293B',stopOpacity:0.9}} />
@@ -51,11 +52,11 @@ export default function WelcomePage() {
                     </svg>
                     
                     <div className="absolute inset-0">
-                        <div className="absolute top-1/4 left-1/4 w-3 h-3 bg-blue-400 rounded-full data-particle" style={{animationDelay: '0s'}}></div>
-                        <div className="absolute top-1/3 right-1/4 w-2 h-2 bg-purple-400 rounded-full data-particle" style={{animationDelay: '1s'}}></div>
-                        <div className="absolute bottom-1/3 left-1/3 w-2 h-2 bg-cyan-400 rounded-full data-particle" style={{animationDelay: '2s'}}></div>
-                        <div className="absolute top-1/2 right-1/3 w-3 h-3 bg-green-400 rounded-full data-particle" style={{animationDelay: '0.5s'}}></div>
-                        <div className="absolute bottom-1/4 right-1/2 w-2 h-2 bg-pink-400 rounded-full data-particle" style={{animationDelay: '1.5s'}}></div>
+                        <div className="absolute top-1/4 left-1/4 w-2 h-2 md:w-3 md:h-3 bg-blue-400 rounded-full data-particle" style={{animationDelay: '0s'}}></div>
+                        <div className="absolute top-1/3 right-1/4 w-1 h-1 md:w-2 md:h-2 bg-purple-400 rounded-full data-particle" style={{animationDelay: '1s'}}></div>
+                        <div className="absolute bottom-1/3 left-1/3 w-1 h-1 md:w-2 md:h-2 bg-cyan-400 rounded-full data-particle" style={{animationDelay: '2s'}}></div>
+                        <div className="absolute top-1/2 right-1/3 w-2 h-2 md:w-3 md:h-3 bg-green-400 rounded-full data-particle" style={{animationDelay: '0.5s'}}></div>
+                        <div className="absolute bottom-1/4 right-1/2 w-1 h-1 md:w-2 md:h-2 bg-pink-400 rounded-full data-particle" style={{animationDelay: '1.5s'}}></div>
                     </div>
                 </div>
                 
@@ -63,13 +64,17 @@ export default function WelcomePage() {
                     {t('welcome.title')}
                 </h1>
                 
-                <p className="text-lg md:text-xl text-gray-300 mb-8 opacity-80">
+                <p className={cn(
+                  "text-md md:text-xl text-gray-300 mb-8 opacity-80",
+                  language === 'ar' && 'tracking-normal',
+                  language === 'en' && 'tracking-widest'
+                )}>
                     {t('welcome.subtitle')}
                 </p>
                 
                 <Button
                     variant="default"
-                    className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-purple-600 hover:to-cyan-500 text-white font-bold py-7 px-12 rounded-2xl transform hover:scale-110 transition-all duration-300 shadow-xl hover:shadow-2xl backdrop-blur-sm border border-white/20 text-lg"
+                    className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-purple-600 hover:to-cyan-500 text-white font-bold py-6 px-10 md:py-7 md:px-12 rounded-2xl transform hover:scale-110 transition-all duration-300 shadow-xl hover:shadow-2xl backdrop-blur-sm border border-white/20 text-md md:text-lg"
                 >
                     <Zap className="mr-3 h-5 w-5" />
                     {t('welcome.button')}
