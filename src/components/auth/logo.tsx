@@ -8,87 +8,60 @@ export const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => 
       {...props}
     >
       <defs>
-        <linearGradient id="grad-left-lobe" x1="0.5" y1="0" x2="0.5" y2="1">
-          <stop offset="0%" stopColor="hsl(var(--accent))" />
-          <stop offset="100%" stopColor="hsl(0, 100%, 50%)" />
+        <linearGradient id="grad-brain" x1="0.5" y1="0" x2="0.5" y2="1">
+          <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="hsl(var(--accent))" stopOpacity="0.9" />
         </linearGradient>
-        <linearGradient id="grad-right-lobe" x1="0.5" y1="0" x2="0.5" y2="1">
-          <stop offset="0%" stopColor="hsl(180, 100%, 50%)" />
-          <stop offset="100%" stopColor="hsl(var(--primary))" />
-        </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+          <feMerge>
+            <feMergeNode in="coloredBlur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
 
-      {/* Left Lobe Polygons */}
-      <g fill="url(#grad-left-lobe)" opacity="0.9">
-        <polygon points="100,50 90,40 80,45" />
-        <polygon points="90,40 80,45 75,55" />
-        <polygon points="80,45 75,55 70,70" />
-        <polygon points="75,55 70,70 73,85" />
-        <polygon points="70,70 73,85 68,100" />
-        <polygon points="73,85 68,100 75,115" />
-        <polygon points="68,100 75,115 70,130" />
-        <polygon points="75,115 70,130 80,145" />
-        <polygon points="70,130 80,145 85,155" />
-        <polygon points="80,145 85,155 95,150" />
-        <polygon points="100,50 90,40 98,60" />
-        <polygon points="90,40 98,60 85,75" />
-        <polygon points="98,60 85,75 95,90" />
-        <polygon points="85,75 95,90 88,105" />
-        <polygon points="95,90 88,105 98,120" />
-        <polygon points="88,105 98,120 90,135" />
-        <polygon points="98,120 90,135 95,150" />
-        <polygon points="100,50 98,60 100,80" />
-        <polygon points="98,60 100,80 95,90" />
-        <polygon points="100,80 95,90 100,110" />
-        <polygon points="95,90 100,110 98,120" />
-        <polygon points="100,110 98,120 100,140" />
-        <polygon points="98,120 100,140 95,150" />
+      {/* Main Brain Shape with Gradient */}
+      <g filter="url(#glow)">
+        <path
+          fill="url(#grad-brain)"
+          d="M142.5,41.5c-9.6-6.1-22.3-7.5-34.2-4.4c-11.2,2.9-20.9,9.4-28,17.9c-4.9,5.9-8.8,12.8-11.4,20.2
+             c-3.6,10.3-4.3,21.5-2.2,32.3c2.4,12.3,8.9,23.3,18.4,31.7c8.1,7.2,18.2,11.8,29.1,13.2c12.5,1.7,25-1,35.9-8.1
+             c10.2-6.6,18-16.6,22.2-28.1c3.8-10.4,4.1-21.8,1.2-32.5c-2.8-10.2-8.9-19.3-17.2-26.4
+             C152.1,47.9,147,44.2,142.5,41.5z"
+        />
+      </g>
+      
+      {/* Stylized Folds and Lobes */}
+      <g stroke="hsl(var(--foreground))" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity="0.6">
+        {/* Temporal Lobe */}
+        <path d="M72,125 Q85,145 110,142" />
+        
+        {/* Parietal Lobe */}
+        <path d="M90,70 Q110,60 130,75" />
+        <path d="M100,90 Q120,85 145,100" />
+        <path d="M148,110 Q140,125 120,130" />
+
+        {/* Frontal Lobe */}
+        <path d="M85,85 Q70,95 75,115" />
+        <path d="M105,65 Q90,50 80,65" />
+        
+        {/* Occipital Lobe */}
+        <path d="M155,80 Q165,95 150,115" />
+      </g>
+      
+      {/* Neural Network Overlay */}
+      <g fill="hsl(var(--foreground))" opacity="0.8">
+        <circle cx="80" cy="65" r="2.5" />
+        <circle cx="75" cy="115" r="2.5" />
+        <circle cx="110" cy="142" r="2.5" />
+        <circle cx="120" cy="130" r="2" />
+        <circle cx="145" cy="100" r="2.5" />
+        <circle cx="150" cy="115" r="2" />
+        <circle cx="130" cy="75" r="2" />
+        <circle cx="105" cy="90" r="2.5" />
       </g>
 
-      {/* Right Lobe Polygons */}
-      <g fill="url(#grad-right-lobe)" opacity="0.9">
-        <polygon points="100,50 110,40 120,45" />
-        <polygon points="110,40 120,45 125,55" />
-        <polygon points="120,45 125,55 130,70" />
-        <polygon points="125,55 130,70 127,85" />
-        <polygon points="130,70 127,85 132,100" />
-        <polygon points="127,85 132,100 125,115" />
-        <polygon points="132,100 125,115 130,130" />
-        <polygon points="125,115 130,130 120,145" />
-        <polygon points="130,130 120,145 115,155" />
-        <polygon points="120,145 115,155 105,150" />
-        <polygon points="100,50 102,60 110,40" />
-        <polygon points="110,40 102,60 115,75" />
-        <polygon points="102,60 115,75 105,90" />
-        <polygon points="115,75 105,90 112,105" />
-        <polygon points="105,90 112,105 102,120" />
-        <polygon points="112,105 102,120 110,135" />
-        <polygon points="102,120 110,135 105,150" />
-        <polygon points="100,50 102,60 100,80" />
-        <polygon points="102,60 100,80 105,90" />
-        <polygon points="100,80 105,90 100,110" />
-        <polygon points="105,90 100,110 102,120" />
-        <polygon points="100,110 102,120 100,140" />
-        <polygon points="102,120 100,140 105,150" />
-      </g>
-
-      {/* Network Overlay */}
-      <g stroke="hsl(var(--foreground))" strokeWidth="1" fill="hsl(var(--foreground))">
-        {/* Lines */}
-        <path d="M90,40 L75,55 L70,70 L73,85 L68,100 L75,115 L80,145 L95,150" fill="none" />
-        <path d="M80,45 L85,75 L95,90 L88,105 L98,120 L90,135" fill="none" />
-        <path d="M100,50 L100,150" fill="none" />
-        <path d="M110,40 L125,55 L130,70 L127,85 L132,100 L125,115 L120,145 L105,150" fill="none" />
-        <path d="M120,45 L115,75 L105,90 L112,105 L102,120 L110,135" fill="none" />
-        <path d="M90,40 L110,40 M75,55 L85,75 M70,70 L95,90 M73,85 L88,105 M68,100 L98,120 M75,115 L90,135 M80,145 L95,150" fill="none" />
-        <path d="M110,40 L120,45 M115,75 L125,55 M105,90 L130,70 M112,105 L127,85 M102,120 L132,100 M110,135 L125,115 M105,150 L120,145" fill="none" />
-
-        {/* Dots */}
-        <circle cx="90" cy="40" r="2" /><circle cx="80" cy="45" r="2" /><circle cx="75" cy="55" r="2" /><circle cx="70" cy="70" r="2" /><circle cx="73" cy="85" r="2" /><circle cx="68" cy="100" r="2" /><circle cx="75" cy="115" r="2" /><circle cx="70" cy="130" r="2" /><circle cx="80" cy="145" r="2" /><circle cx="85" cy="155" r="2" /><circle cx="95" cy="150" r="2" />
-        <circle cx="100" cy="50" r="2" /><circle cx="98" cy="60" r="2" /><circle cx="85" cy="75" r="2" /><circle cx="95" cy="90" r="2" /><circle cx="88" cy="105" r="2" /><circle cx="98" cy="120" r="2" /><circle cx="90" cy="135" r="2" />
-        <circle cx="110" cy="40" r="2" /><circle cx="120" cy="45" r="2" /><circle cx="125" cy="55" r="2" /><circle cx="130" cy="70" r="2" /><circle cx="127" cy="85" r="2" /><circle cx="132" cy="100" r="2" /><circle cx="125" cy="115" r="2" /><circle cx="130" cy="130" r="2" /><circle cx="120" cy="145" r="2" /><circle cx="115" cy="155" r="2" /><circle cx="105" cy="150" r="2" />
-        <circle cx="102" cy="60" r="2" /><circle cx="115" cy="75" r="2" /><circle cx="105" cy="90" r="2" /><circle cx="112" cy="105" r="2" /><circle cx="102" cy="120" r="2" /><circle cx="110" cy="135" r="2" />
-      </g>
     </svg>
   );
 };
