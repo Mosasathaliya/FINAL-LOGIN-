@@ -62,7 +62,7 @@ export default function Dashboard() {
   const navItems = [
     { href: "#", icon: <Settings className="h-6 w-6" />, label: t('dashboard.nav.settings') },
     { href: "#", icon: <UserCircle className="h-6 w-6" />, label: t('dashboard.nav.profile') },
-    { href: "/dashboard", icon: <LayoutDashboard className="h-6 w-6" />, label: t('dashboard.nav.dashboard') },
+    { href: "/dashboard", icon: <LayoutDashboard className={cn("h-6 w-6", isRtl && "transform -scale-x-100")} />, label: t('dashboard.nav.dashboard') },
   ];
 
   return (
