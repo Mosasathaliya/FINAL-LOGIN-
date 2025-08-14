@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -16,18 +17,24 @@ const Fab = ({
   href,
   onClick,
   className,
+  isRtl,
 }: {
   icon: React.ReactNode;
   label: string;
   href?: string;
   onClick?: () => void;
   className?: string;
+  isRtl?: boolean;
 }) => {
   const Component = href ? Link : 'button';
   const props = href ? { href } : { onClick };
 
   return (
-    <div className={cn("flex items-center justify-end gap-4", className)}>
+    <div className={cn(
+      "flex items-center gap-4",
+      isRtl ? "justify-start flex-row-reverse" : "justify-end",
+      className
+    )}>
       <div className="bg-background/80 backdrop-blur-sm text-foreground rounded-md px-3 py-1 text-sm shadow-lg">
         {label}
       </div>
@@ -43,9 +50,10 @@ const Fab = ({
 
 
 export default function Dashboard() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const isRtl = language === 'ar';
 
   const handleLogout = async () => {
     router.push("/auth");
@@ -116,10 +124,14 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+      <div className={cn(
+        "fixed bottom-6 z-50 flex flex-col gap-4",
+        isRtl ? "left-6 items-start" : "right-6 items-end"
+      )}>
         <div
           className={cn(
-            "flex flex-col items-end gap-4 transition-all duration-300 ease-in-out",
+            "flex flex-col gap-4 transition-all duration-300 ease-in-out",
+            isRtl ? "items-start" : "items-end",
             isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
           )}
         >
@@ -129,6 +141,7 @@ export default function Dashboard() {
               href={item.href}
               icon={item.icon}
               label={item.label}
+              isRtl={isRtl}
               className={cn(
                 "transition-all duration-300 ease-in-out",
                 isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
