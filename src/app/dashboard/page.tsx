@@ -1,47 +1,12 @@
-import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import PaymentOptions from "./payment-options";
-
-export type Payment = {
-  term: number;
-  payment_code: string;
-  created_at: string;
-  status: 'pending' | 'paid';
-};
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { User } from "lucide-react";
 
 export default async function Dashboard() {
-  const supabase = createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/auth");
-  }
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("id", user.id)
-    .single();
-    
-  const { data: payments, error: paymentsError } = await supabase
-    .from("payments")
-    .select("term, payment_code, created_at, status")
-    .eq("user_id", user.id)
-    .order("term", { ascending: true });
-
-  if (paymentsError) {
-    console.error("Error fetching payments:", paymentsError);
-    // Handle error appropriately
-  }
 
   const handleLogout = async () => {
     "use server";
-    const supabase = createClient();
-    await supabase.auth.signOut();
     redirect("/auth");
   };
 
@@ -55,13 +20,40 @@ export default async function Dashboard() {
           </form>
         </div>
         <div className="mb-8">
-          <h2 className="text-2xl font-semibold">Welcome, {profile?.full_name || user.email}!</h2>
-          <p className="text-muted-foreground">Here's your payment information.</p>
+          <h2 className="text-2xl font-semibold">Welcome!</h2>
+          <p className="text-muted-foreground">This is your dashboard.</p>
         </div>
         
-        <PaymentOptions payments={payments as Payment[] || []} />
-
-      </div>
-    </div>
-  );
-}
+        <div className="grid gap-6 md:grid-cols-3">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Feature 1</CardTitle>
+                    <CardDescription>Description for feature 1.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Button className="w-full">
+                        <User className="mr-2 h-4 w-4" />
+                        Get Started
+                    </Button>
+                </CardContent>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <CardTitle>Feature 2</CardTitle>
+                    <CardDescription>Description for feature 2.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                     <Button className="w-full">
+                        <User className="mr-2 h-4 w-4" />
+                        Learn More
+                    </Button>
+                </CardContent>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <CardTitle>Feature 3</CardTitle>
+                    <CardDescription>Description for feature 3.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                     <Button className="w-full">
+                        <User className="mr-2 h-4 w-4" />

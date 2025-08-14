@@ -25,7 +25,6 @@ import {
 } from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
 import { registerSchema, type RegisterInput } from "@/lib/schemas";
-import { createClient } from "@/lib/supabase/client";
 
 interface RegisterFormProps {
   onSuccess: () => void;
@@ -34,7 +33,6 @@ interface RegisterFormProps {
 export default function RegisterForm({ onSuccess }: RegisterFormProps) {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const supabase = createClient();
 
   const form = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
@@ -48,48 +46,17 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
   });
 
   async function onSubmit(data: RegisterInput) {
-    if (!supabase) {
-      toast({
-        variant: "destructive",
-        title: "Configuration Error",
-        description: "Supabase client is not available. Please check your environment variables.",
-      });
-      return;
-    }
-    
     setIsLoading(true);
     
-    const { data: authData, error: signUpError } = await supabase.auth.signUp({
-      email: data.email,
-      password: data.password,
-      options: {
-        data: {
-          full_name: data.fullName,
-          id_number: data.idNumber,
-          dob: data.dob.toISOString(),
-          mobile: data.mobile,
-        }
-      }
+    // Frontend only: simulate a registration
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    toast({
+      title: "Registration Successful",
+      description: "You can now log in with your new account.",
     });
-
-    if (signUpError) {
-      toast({
-        variant: "destructive",
-        title: "Registration Failed",
-        description: signUpError.message,
-      });
-      setIsLoading(false);
-      return;
-    }
-
-    if (authData.user) {
-       toast({
-        title: "Registration Successful",
-        description: "Please check your email to verify your account.",
-      });
-      form.reset();
-      onSuccess();
-    }
+    form.reset();
+    onSuccess();
     
     setIsLoading(false);
   }
@@ -106,7 +73,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
               <FormControl>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your full name" {...field} className="pl-10" disabled={!supabase}/>
+                  <Input placeholder="Enter your full name" {...field} className="pl-10"/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -123,7 +90,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
               <FormControl>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your ID number" {...field} className="pl-10" disabled={!supabase}/>
+                  <Input placeholder="Enter your ID number" {...field} className="pl-10"/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -140,7 +107,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
               <FormControl>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your email" {...field} className="pl-10" disabled={!supabase}/>
+                  <Input placeholder="Enter your email" {...field} className="pl-10"/>
                 </div>
               </FormControl>
               <FormMessage />
@@ -163,7 +130,6 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
                         "w-full pl-3 text-left font-normal",
                         !field.value && "text-muted-foreground"
                       )}
-                      disabled={!supabase}
                     >
                       {field.value ? (
                         format(field.value, "PPP")
@@ -200,47 +166,8 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
               <FormControl>
                 <div className="relative">
                   <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your mobile number" {...field} className="pl-10" disabled={!supabase}/>
+                  <Input placeholder="Enter your mobile number" {...field} className="pl-10"/>
                 </div>
               </FormControl>
               <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="password"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Password</FormLabel>
-              <FormControl>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input
-                    type="password"
-                    placeholder="Create a password"
-                    {...field}
-                    className="pl-10"
-                    disabled={!supabase}
-                  />
-                </div>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <Button type="submit" className="w-full" disabled={isLoading || !supabase}>
-           {isLoading ? (
-            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary-foreground"></div>
-          ) : (
-             <>
-                <UserPlus className="mr-2 h-4 w-4" />
-                Register
-            </>
-          )}
-        </Button>
-      </form>
-    </Form>
-  );
-}
+            </F...

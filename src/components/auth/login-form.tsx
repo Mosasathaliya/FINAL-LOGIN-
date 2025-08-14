@@ -16,15 +16,12 @@ import { useToast } from "@/hooks/use-toast";
 import { loginSchema, type LoginInput } from "@/lib/schemas";
 import { Lock, Mail, LogIn as LoginIcon } from "lucide-react";
 import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
 export default function LoginForm() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-  
-  const supabase = createClient();
 
   const form = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
@@ -35,36 +32,17 @@ export default function LoginForm() {
   });
 
   async function onSubmit(data: LoginInput) {
-    if (!supabase) {
-      toast({
-        variant: "destructive",
-        title: "Configuration Error",
-        description: "Supabase client is not available. Please check your environment variables.",
-      });
-      return;
-    }
-
     setIsLoading(true);
     
-    const { error } = await supabase.auth.signInWithPassword({
-      email: data.email,
-      password: data.password,
-    });
+    // Frontend only: simulate a login
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
-    if (error) {
-      toast({
-        variant: "destructive",
-        title: "Login Failed",
-        description: error.message,
-      });
-    } else {
-      toast({
-        title: "Login Successful",
-        description: "Welcome back!",
-      });
-      router.push("/dashboard");
-      router.refresh();
-    }
+    toast({
+      title: "Login Successful",
+      description: "Welcome back!",
+    });
+    router.push("/dashboard");
+    
     setIsLoading(false);
   }
 
@@ -80,7 +58,7 @@ export default function LoginForm() {
               <FormControl>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input placeholder="Enter your email" {...field} className="pl-10" disabled={!supabase} />
+                  <Input placeholder="Enter your email" {...field} className="pl-10" />
                 </div>
               </FormControl>
               <FormMessage />
@@ -101,7 +79,6 @@ export default function LoginForm() {
                     placeholder="Enter your password"
                     {...field}
                     className="pl-10"
-                    disabled={!supabase}
                   />
                 </div>
               </FormControl>
@@ -109,7 +86,7 @@ export default function LoginForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full" disabled={isLoading || !supabase}>
+        <Button type="submit" className="w-full" disabled={isLoading}>
           {isLoading ? (
             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary-foreground"></div>
           ) : (
