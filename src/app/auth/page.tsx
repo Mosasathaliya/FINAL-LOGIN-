@@ -9,10 +9,10 @@ export default async function AuthPage() {
           <Logo className="h-36 w-36 md:h-48 md:w-48" />
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
             <h1 className="text-4xl md:text-5xl font-extrabold text-foreground tracking-wider uppercase">
-              SPEED OF MATERY
+              SPEED OF MASTERY
             </h1>
             <p className="text-xl md:text-2xl font-bold text-foreground/80 mt-2 tracking-[0.2em] uppercase">
-              DIGITAL CONSULTING
+              AI PARTNER
             </p>
           </div>
         </div>
