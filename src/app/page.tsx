@@ -1,8 +1,10 @@
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
 
 export default function SplashPage() {
   return (
-    <Link href="/auth" className="block w-full h-full">
+    <Link href="/auth" className="block w-full h-full" passHref>
       <main className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 flex items-center justify-center overflow-hidden cursor-pointer">
         <div className="brain-container text-center relative">
           <div className="relative mb-8">
@@ -87,14 +89,13 @@ export default function SplashPage() {
             Artificial Intelligence • Machine Learning • Neural Networks
           </p>
 
-          <div className="text-white font-semibold py-4 px-10">
-            <span className="flex items-center justify-center gap-3">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z" />
-              </svg>
-              Click to Activate Neural Network
-            </span>
-          </div>
+          <Button
+            variant="outline"
+            className="bg-transparent border-primary/50 text-primary-foreground/80 hover:bg-primary/10 hover:text-primary-foreground animate-pulse"
+          >
+            Click to Enter
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
 
           <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
             <svg className="w-full h-full" viewBox="0 0 400 400">
