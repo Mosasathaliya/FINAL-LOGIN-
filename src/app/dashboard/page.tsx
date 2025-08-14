@@ -55,7 +55,7 @@ export default async function Dashboard() {
           </form>
         </div>
         <div className="mb-8">
-          <h2 className="text-2xl font-semibold">Welcome, {profile?.email || user.email}!</h2>
+          <h2 className="text-2xl font-semibold">Welcome, {profile?.full_name || user.email}!</h2>
           <p className="text-muted-foreground">Here's your payment information.</p>
         </div>
         

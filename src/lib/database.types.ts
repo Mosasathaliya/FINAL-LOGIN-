@@ -54,6 +54,7 @@ export type Database = {
         Row: {
           dob: string
           email: string
+          full_name: string | null
           id: string
           id_number: string
           mobile: string
@@ -61,6 +62,7 @@ export type Database = {
         Insert: {
           dob: string
           email: string
+          full_name?: string | null
           id: string
           id_number: string
           mobile: string
@@ -68,6 +70,7 @@ export type Database = {
         Update: {
           dob?: string
           email?: string
+          full_name?: string | null
           id?: string
           id_number?: string
           mobile?: string
@@ -104,11 +107,7 @@ export type Tables<
     | { schema: keyof Database },
   TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
     ? keyof (Database[PublicTableNameOrOptions["schema"]]["Tables"] &
-        Database[PublicTableNameOrOptions["schema"]]["Views"])
-    : never = never
-> = PublicTableNameOrOptions extends { schema: keyof Database }
-  ? (Database[PublicTableNameOrOptions["schema"]]["Tables"] &
-      Database[PublicTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+        Database[PublicTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R
     }
     ? R

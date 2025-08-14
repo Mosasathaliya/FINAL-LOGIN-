@@ -41,6 +41,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
   const form = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
+      fullName: "",
       idNumber: "",
       email: "",
       mobile: "",
@@ -65,6 +66,7 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
       password: data.password,
       options: {
         data: {
+          full_name: data.fullName,
           id_number: data.idNumber,
           dob: data.dob.toISOString(),
           mobile: data.mobile,
@@ -97,6 +99,23 @@ export default function RegisterForm({ onSuccess }: RegisterFormProps) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField
+          control={form.control}
+          name="fullName"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Full Name</FormLabel>
+              <FormControl>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input placeholder="Enter your full name" {...field} className="pl-10" />
+                </div>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
         <FormField
           control={form.control}
           name="idNumber"

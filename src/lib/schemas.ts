@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const registerSchema = z.object({
+  fullName: z.string().min(1, { message: "Full name is required." }),
   idNumber: z.string().min(1, { message: "ID number is required." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
   dob: z.date({
