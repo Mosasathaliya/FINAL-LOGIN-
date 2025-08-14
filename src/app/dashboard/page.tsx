@@ -90,8 +90,8 @@ export default function Dashboard() {
                       <CardDescription>{t('dashboard.feature1_desc')}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                      <Button className="w-full">
-                          <User className="mr-2 h-4 w-4" />
+                      <Button className={cn("w-full", isRtl && "flex-row-reverse")}>
+                          <User className="h-4 w-4" />
                           {t('dashboard.get_started')}
                       </Button>
                   </CardContent>
@@ -102,8 +102,8 @@ export default function Dashboard() {
                       <CardDescription>{t('dashboard.feature2_desc')}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                       <Button className="w-full">
-                          <User className="mr-2 h-4 w-4" />
+                       <Button className={cn("w-full", isRtl && "flex-row-reverse")}>
+                          <User className="h-4 w-4" />
                           {t('dashboard.learn_more')}
                       </Button>
                   </CardContent>
@@ -114,8 +114,8 @@ export default function Dashboard() {
                       <CardDescription>{t('dashboard.feature3_desc')}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                       <Button className="w-full">
-                          <User className="mr-2 h-4 w-4" />
+                       <Button className={cn("w-full", isRtl && "flex-row-reverse")}>
+                          <User className="h-4 w-4" />
                           {t('dashboard.explore')}
                       </Button>
                   </CardContent>
