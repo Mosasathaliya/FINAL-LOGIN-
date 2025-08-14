@@ -18,7 +18,7 @@ export default async function Dashboard() {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect("/");
+    redirect("/auth");
   }
 
   const { data: profile } = await supabase
@@ -42,7 +42,7 @@ export default async function Dashboard() {
     "use server";
     const supabase = createClient();
     await supabase.auth.signOut();
-    redirect("/");
+    redirect("/auth");
   };
 
   return (

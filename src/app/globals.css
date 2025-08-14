@@ -8,14 +8,14 @@ body {
 
 @layer base {
   :root {
-    --background: 210 40% 12%; /* Deep Blue */
+    --background: 222 84% 5%; /* Deep Blue */
     --foreground: 210 20% 98%;
-    --card: 210 40% 16%;
+    --card: 222 84% 8%;
     --card-foreground: 210 20% 98%;
-    --popover: 210 40% 10%;
+    --popover: 222 84% 4%;
     --popover-foreground: 210 20% 98%;
-    --primary: 195 81% 55%; /* Teal/Blue */
-    --primary-foreground: 195 81% 10%;
+    --primary: 176 71% 42%; /* Teal/Blue */
+    --primary-foreground: 176 71% 95%;
     --secondary: 210 40% 25%;
     --secondary-foreground: 210 20% 98%;
     --muted: 210 40% 25%;
@@ -26,7 +26,7 @@ body {
     --destructive-foreground: 0 0% 98%;
     --border: 210 40% 30%;
     --input: 210 40% 28%;
-    --ring: 195 81% 55%;
+    --ring: 176 71% 42%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -43,14 +43,14 @@ body {
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
-    --background: 210 40% 12%; /* Deep Blue */
+    --background: 222 84% 5%; /* Deep Blue */
     --foreground: 210 20% 98%;
-    --card: 210 40% 16%;
+    --card: 222 84% 8%;
     --card-foreground: 210 20% 98%;
-    --popover: 210 40% 10%;
+    --popover: 222 84% 4%;
     --popover-foreground: 210 20% 98%;
-    --primary: 195 81% 55%; /* Teal/Blue */
-    --primary-foreground: 195 81% 10%;
+    --primary: 176 71% 42%; /* Teal/Blue */
+    --primary-foreground: 176 71% 95%;
     --secondary: 210 40% 25%;
     --secondary-foreground: 210 20% 98%;
     --muted: 210 40% 25%;
@@ -61,7 +61,7 @@ body {
     --destructive-foreground: 0 0% 98%;
     --border: 210 40% 30%;
     --input: 210 40% 28%;
-    --ring: 195 81% 55%;
+    --ring: 176 71% 42%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -85,4 +85,64 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+@keyframes brainPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+  50% { transform: scale(1.05) rotate(1deg); opacity: 1; }
+}
+
+@keyframes neuralPulse {
+  0% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0.3; transform: scale(0.8); }
+}
+
+@keyframes synapseFlow {
+  0% { stroke-dashoffset: 100; opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.3; }
+}
+
+@keyframes letterGlow {
+  0%, 100% { text-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
+  50% { text-shadow: 0 0 20px rgba(139, 92, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.6); }
+}
+
+@keyframes circuitFlow {
+  0% { stroke-dashoffset: 200; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes dataParticle {
+  0% { transform: translateY(0px) translateX(0px) scale(0); opacity: 0; }
+  20% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; }
+  100% { transform: translateY(-100px) translateX(20px) scale(0); opacity: 0; }
+}
+
+.brain-container {
+  animation: brainPulse 3s ease-in-out infinite;
+}
+
+.neural-node {
+  animation: neuralPulse 2s ease-in-out infinite;
+}
+
+.synapse-line {
+  stroke-dasharray: 10 5;
+  animation: synapseFlow 2.5s ease-in-out infinite;
+}
+
+.ai-text {
+  animation: letterGlow 3s ease-in-out infinite;
+}
+
+.circuit-path {
+  stroke-dasharray: 200;
+  animation: circuitFlow 4s ease-in-out infinite;
+}
+
+.data-particle {
+  animation: dataParticle 3s ease-in-out infinite;
 }
