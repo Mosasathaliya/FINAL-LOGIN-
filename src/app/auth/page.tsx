@@ -5,9 +5,9 @@ export default async function AuthPage() {
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
       <div className="flex flex-col items-center justify-center text-center w-full max-w-4xl mb-8">
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+        <div className="flex flex-col items-center justify-center gap-4">
           <Logo className="h-36 w-36 md:h-48 md:w-48" />
-          <div className="flex flex-col items-center md:items-start text-center md:text-left">
+          <div className="flex flex-col items-center justify-center text-center">
             <h1 className="text-4xl md:text-5xl font-extrabold text-foreground tracking-wider uppercase">
               SPEED OF MASTERY
             </h1>
