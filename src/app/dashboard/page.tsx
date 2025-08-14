@@ -144,6 +144,7 @@ export default function Dashboard() {
               isRtl={isRtl}
               className={cn(
                 "transition-all duration-300 ease-in-out",
+                 isRtl ? "flex-row-reverse" : "",
                 isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
               style={{ transitionDelay: `${index * 50}ms` }}
