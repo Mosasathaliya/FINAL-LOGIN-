@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { User, Menu, LayoutDashboard, UserCircle, Settings, X } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
-import LanguageToggle from "@/components/language-toggle";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -31,7 +30,7 @@ const Fab = ({
   return (
     <div className={cn(
       "flex items-center gap-4",
-      isRtl ? "flex-row" : "flex-row",
+      isRtl ? "flex-row-reverse" : "flex-row",
       className
     )}>
       <div className="bg-background/80 backdrop-blur-sm text-foreground rounded-md px-3 py-1 text-sm shadow-lg">
@@ -59,6 +58,7 @@ export default function Dashboard() {
   };
 
   const navItems = [
+    { onClick: handleLogout, icon: <User className="h-6 w-6" />, label: t('dashboard.logout') },
     { href: "#", icon: <Settings className="h-6 w-6" />, label: t('dashboard.nav.settings') },
     { href: "#", icon: <UserCircle className="h-6 w-6" />, label: t('dashboard.nav.profile') },
     { href: "/dashboard", icon: <LayoutDashboard className={cn("h-6 w-6", isRtl && "transform -scale-x-100")} />, label: t('dashboard.nav.dashboard') },
@@ -67,17 +67,7 @@ export default function Dashboard() {
   return (
     <>
       <div className="flex min-h-screen w-full flex-col items-center bg-background p-4 md:p-8">
-        <div className="w-full max-w-6xl rounded-lg border bg-card p-4 md:p-8 shadow-lg">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-6 gap-4">
-            <h1 className="text-2xl md:text-3xl font-bold text-primary">{t('dashboard.title')}</h1>
-            <div className="flex items-center gap-4 self-end md:self-auto">
-              <LanguageToggle />
-              <form onSubmit={(e) => { e.preventDefault(); handleLogout(); }}>
-                <Button variant="outline" type="submit">{t('dashboard.logout')}</Button>
-              </form>
-            </div>
-          </div>
-        </div>
+        {/* The header has been removed as per the user's request */}
       </div>
 
       <div className={cn(
@@ -93,6 +83,7 @@ export default function Dashboard() {
             <Fab
             key={item.label}
             href={item.href}
+            onClick={item.onClick}
             icon={item.icon}
             label={item.label}
             isRtl={isRtl}
