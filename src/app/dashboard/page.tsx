@@ -77,14 +77,10 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className={cn(
-        "fixed bottom-6 z-50 flex flex-col gap-4",
-        isRtl ? "left-6 items-start" : "right-6 items-end"
-      )}>
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
         <div
           className={cn(
-            "flex flex-col gap-4 transition-all duration-300 ease-in-out",
-             isRtl ? "items-start" : "items-end",
+            "flex flex-col items-end gap-4 transition-all duration-300 ease-in-out",
             isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
           )}
         >
