@@ -8,7 +8,7 @@ body {
 }
 
 @layer base {
-  :root {
+  :root, .theme-default {
     --background: 222 84% 5%; /* Deep Blue */
     --foreground: 210 20% 98%;
     --card: 222 84% 8%;
@@ -43,6 +43,107 @@ body {
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
+
+  .theme-green {
+    --background: 220 40% 10%;
+    --foreground: 140 20% 95%;
+    --card: 220 40% 13%;
+    --card-foreground: 140 20% 95%;
+    --popover: 220 40% 8%;
+    --popover-foreground: 140 20% 95%;
+    --primary: 142 71% 45%;
+    --primary-foreground: 142 71% 95%;
+    --secondary: 150 40% 25%;
+    --secondary-foreground: 140 20% 95%;
+    --muted: 150 40% 25%;
+    --muted-foreground: 150 10% 65%;
+    --accent: 140 80% 60%;
+    --accent-foreground: 140 80% 10%;
+    --border: 150 40% 30%;
+    --input: 150 40% 28%;
+    --ring: 142 71% 45%;
+  }
+  
+  .theme-blue {
+    --background: 220 85% 10%;
+    --foreground: 210 40% 98%;
+    --card: 220 85% 14%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 85% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 221 83% 95%;
+    --secondary: 215 50% 30%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 50% 30%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 200 90% 55%;
+    --accent-foreground: 200 90% 10%;
+    --border: 215 50% 35%;
+    --input: 215 50% 33%;
+    --ring: 221 83% 53%;
+  }
+
+  .theme-orange {
+    --background: 25 40% 10%;
+    --foreground: 30 20% 95%;
+    --card: 25 40% 13%;
+    --card-foreground: 30 20% 95%;
+    --popover: 25 40% 8%;
+    --popover-foreground: 30 20% 95%;
+    --primary: 25 95% 53%;
+    --primary-foreground: 25 95% 95%;
+    --secondary: 20 50% 30%;
+    --secondary-foreground: 30 20% 95%;
+    --muted: 20 50% 30%;
+    --muted-foreground: 20 15% 65%;
+    --accent: 40 90% 55%;
+    --accent-foreground: 40 90% 10%;
+    --border: 20 50% 35%;
+    --input: 20 50% 33%;
+    --ring: 25 95% 53%;
+  }
+  
+  .theme-rose {
+    --background: 340 50% 10%;
+    --foreground: 340 20% 95%;
+    --card: 340 50% 14%;
+    --card-foreground: 340 20% 95%;
+    --popover: 340 50% 9%;
+    --popover-foreground: 340 20% 95%;
+    --primary: 347 77% 53%;
+    --primary-foreground: 347 77% 95%;
+    --secondary: 340 40% 30%;
+    --secondary-foreground: 340 20% 95%;
+    --muted: 340 40% 30%;
+    --muted-foreground: 340 10% 65%;
+    --accent: 330 80% 60%;
+    --accent-foreground: 330 80% 10%;
+    --border: 340 40% 35%;
+    --input: 340 40% 33%;
+    --ring: 347 77% 53%;
+  }
+
+  .theme-violet {
+    --background: 260 50% 10%;
+    --foreground: 260 20% 95%;
+    --card: 260 50% 14%;
+    --card-foreground: 260 20% 95%;
+    --popover: 260 50% 9%;
+    --popover-foreground: 260 20% 95%;
+    --primary: 262 82% 58%;
+    --primary-foreground: 262 82% 95%;
+    --secondary: 260 40% 30%;
+    --secondary-foreground: 260 20% 95%;
+    --muted: 260 40% 30%;
+    --muted-foreground: 260 10% 65%;
+    --accent: 270 80% 60%;
+    --accent-foreground: 270 80% 10%;
+    --border: 260 40% 35%;
+    --input: 260 40% 33%;
+    --ring: 262 82% 58%;
+  }
+  
   .dark {
     --background: 222 84% 5%; /* Deep Blue */
     --foreground: 210 20% 98%;
@@ -163,4 +264,3 @@ body {
 .brain-container:hover .synapse-line {
     animation-duration: 1s;
 }
-

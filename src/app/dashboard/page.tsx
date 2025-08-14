@@ -61,7 +61,7 @@ export default function Dashboard() {
   const navItems = [
     { onClick: handleLogout, icon: <User className="h-6 w-6" />, label: t('dashboard.logout') },
     { href: "/dashboard/study", icon: <BookOpen className="h-6 w-6" />, label: t('dashboard.nav.study') },
-    { href: "#", icon: <Settings className="h-6 w-6" />, label: t('dashboard.nav.settings') },
+    { href: "/dashboard/settings", icon: <Settings className="h-6 w-6" />, label: t('dashboard.nav.settings') },
     { href: "#", icon: <UserCircle className="h-6 w-6" />, label: t('dashboard.nav.profile') },
     { href: "/dashboard", icon: <LayoutDashboard className={cn("h-6 w-6", isRtl && "transform -scale-x-100")} />, label: t('dashboard.nav.dashboard') },
   ];
