@@ -31,7 +31,7 @@ const Fab = ({
   return (
     <div className={cn(
       "flex items-center gap-4",
-      isRtl ? "flex-row" : "flex-row-reverse",
+      isRtl ? "flex-row-reverse" : "flex-row",
       className
     )}>
       <div className="bg-background/80 backdrop-blur-sm text-foreground rounded-md px-3 py-1 text-sm shadow-lg">
@@ -87,7 +87,6 @@ export default function Dashboard() {
         <div
           className={cn(
             "flex flex-col gap-4 transition-all duration-300 ease-in-out",
-            isRtl ? "items-start" : "items-end",
             isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
           )}
         >
@@ -110,8 +109,7 @@ export default function Dashboard() {
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           className={cn(
-            "flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-transform duration-300 ease-in-out hover:scale-110",
-            isRtl ? "self-start" : "self-end"
+            "flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-transform duration-300 ease-in-out hover:scale-110"
           )}
           aria-expanded={isMenuOpen}
           aria-label="Toggle navigation menu"
